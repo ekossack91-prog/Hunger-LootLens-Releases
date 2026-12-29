@@ -39,6 +39,6 @@ jobs:
         run: |
           gh release create "v$VERSION" "$PACKAGE" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Hunger-LootLens $VERSION" --notes "Windows x64 · Deutsch / English
 
-          **Deutsch** – Lade Hunger-LootLens-$VERSION.zip herunter, entpacke alle Dateien und starte Hunger-LootLens.exe. F9 öffnet das Menü. Englisch ist die Standardsprache. Deutsche Einstellungen bleiben erhalten. Die goldene Lupe ersetzt das Infosymbol. Stash-Rahmen und Lagerscan entfallen.
+          **Deutsch** – F9 → Quests → Vorrat für ausgewählte Dailys. Der Standardmodus erinnert auch bei inaktiver Daily an Grey Ham, Woodchips und sechs weitere Items. Aktive Quests zeigen nur die fehlende Menge. Über F9 → Updates installieren oder die ZIP vollständig entpacken und Hunger-LootLens.exe starten.
 
-          **English** – Download Hunger-LootLens-$VERSION.zip, extract all files and launch Hunger-LootLens.exe. Press F9 for settings. English by default, saved preferences preserved. New gold magnifier icon. Stash outlines and scanning removed."
+          **English** – F9 → Quests → Keep items for select dailies. The default mode now flags Grey Ham, Woodchips and six other items even before the daily is active. Active quests show only the remaining amount. Use F9 → Updates or extract the entire ZIP and run Hunger-LootLens.exe."
