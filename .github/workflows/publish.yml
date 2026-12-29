@@ -39,6 +39,6 @@ jobs:
         run: |
           gh release create "v$VERSION" "$PACKAGE" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Hunger-LootLens $VERSION" --notes "Windows x64 · Deutsch / English
 
-          **Deutsch** – Lade Hunger-LootLens-$VERSION.zip herunter, entpacke alle Dateien und starte Hunger-LootLens.exe. F9 öffnet das Menü. Ab 0.2 funktionieren Updates ohne GitHub-Konto und ohne CLI.
+          **Deutsch** – Lade Hunger-LootLens-$VERSION.zip herunter, entpacke alle Dateien und starte Hunger-LootLens.exe. F9 öffnet das Menü. Englisch ist die Standardsprache. Deutsche Einstellungen bleiben erhalten. Die goldene Lupe ersetzt das Infosymbol. Stash-Rahmen und Lagerscan entfallen.
 
-          **English** – Download Hunger-LootLens-$VERSION.zip, extract all files and launch Hunger-LootLens.exe. Press F9 for settings. Starting with 0.2, updates need no GitHub account or CLI."
+          **English** – Download Hunger-LootLens-$VERSION.zip, extract all files and launch Hunger-LootLens.exe. Press F9 for settings. English by default, saved preferences preserved. New gold magnifier icon. Stash outlines and scanning removed."
