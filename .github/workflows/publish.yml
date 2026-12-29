@@ -39,6 +39,6 @@ jobs:
         run: |
           gh release create "v$VERSION" "$PACKAGE" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Hunger-LootLens $VERSION" --notes "Windows x64 · Deutsch / English
 
-          **Deutsch** – LootLens lernt Icons beim Überfahren markierter Beute. Grey Ham, Amber Pearl und White Pearl sind als Startmuster dabei. Ohne sicheren Treffer bleibt die Vergleichszeile ausgeblendet. Über F9 → Updates installieren oder die ZIP vollständig entpacken und Hunger-LootLens.exe starten.
+          **Deutsch** – Goldene Vorratshinweise für alle hinterlegten Daily-Items, türkise Restmengen für aktive Quests. Ohne lesbare Menge erscheint nur der Stückpreis. Über F9 → Updates installieren oder die ZIP vollständig entpacken und Hunger-LootLens.exe starten.
 
-          **English** – Learn highlighted icons directly from container loot. Added Grey Ham, Amber Pearl and White Pearl starter patterns. No comparison appears without a reliable match. Use F9 → Updates or extract the entire ZIP and run Hunger-LootLens.exe."
+          **English** – Gold KEEP badges for all recorded daily items and teal ACTIVE badges for outstanding quantities. Unreadable counts now show only the unit price. Use F9 → Updates or extract the entire ZIP and run Hunger-LootLens.exe."
