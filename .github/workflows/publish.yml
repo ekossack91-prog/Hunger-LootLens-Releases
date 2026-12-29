@@ -1,0 +1,44 @@
+name: Publish Windows ZIP
+on:
+  push:
+    branches: [main]
+    paths: ['dist/SHA256SUMS']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Validate release contents
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, re, zipfile
+          from pathlib import Path
+          digest, name = Path('dist/SHA256SUMS').read_text().split()
+          version = re.fullmatch(r'Hunger-LootLens-(\d+\.\d+(?:\.\d+)?)\.zip', name)[1]
+          archive = Path('dist') / name
+          if hashlib.sha256(archive.read_bytes()).hexdigest() != digest:
+              raise ValueError('ZIP hash mismatch')
+          expected = set('Hunger-LootLens.exe Anleitung.txt README.txt VERSION.txt SaleCandidates.txt Prices.csv Recipes.csv Dailies.csv StartIcons.csv Quests.csv'.split())
+          with zipfile.ZipFile(archive) as z:
+              if len(z.namelist()) != len(expected) or set(z.namelist()) != expected or z.testzip():
+                  raise ValueError('Unexpected files')
+              if z.read('VERSION.txt').decode('utf-8-sig').strip() != version:
+                  raise ValueError('Version mismatch')
+          with open(os.environ['GITHUB_ENV'], 'a') as f:
+              print('VERSION=' + version, file=f)
+              print('PACKAGE=' + str(archive), file=f)
+          PY
+      - name: Publish stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" "$PACKAGE" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Hunger-LootLens $VERSION" --notes "Windows x64 · Deutsch / English
+
+          **Deutsch** – Lade Hunger-LootLens-$VERSION.zip herunter, entpacke alle Dateien und starte Hunger-LootLens.exe. F9 öffnet das Menü. Ab 0.2 funktionieren Updates ohne GitHub-Konto und ohne CLI.
+
+          **English** – Download Hunger-LootLens-$VERSION.zip, extract all files and launch Hunger-LootLens.exe. Press F9 for settings. Starting with 0.2, updates need no GitHub account or CLI."
