@@ -39,6 +39,6 @@ jobs:
         run: |
           gh release create "v$VERSION" "$PACKAGE" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Hunger-LootLens $VERSION" --notes "Windows x64 · Deutsch / English
 
-          **Deutsch** – F9 → Quests → Vorrat für ausgewählte Dailys. Der Standardmodus erinnert auch bei inaktiver Daily an Grey Ham, Woodchips und sechs weitere Items. Aktive Quests zeigen nur die fehlende Menge. Über F9 → Updates installieren oder die ZIP vollständig entpacken und Hunger-LootLens.exe starten.
+          **Deutsch** – LootLens lernt Icons beim Überfahren markierter Beute. Grey Ham, Amber Pearl und White Pearl sind als Startmuster dabei. Ohne sicheren Treffer bleibt die Vergleichszeile ausgeblendet. Über F9 → Updates installieren oder die ZIP vollständig entpacken und Hunger-LootLens.exe starten.
 
-          **English** – F9 → Quests → Keep items for select dailies. The default mode now flags Grey Ham, Woodchips and six other items even before the daily is active. Active quests show only the remaining amount. Use F9 → Updates or extract the entire ZIP and run Hunger-LootLens.exe."
+          **English** – Learn highlighted icons directly from container loot. Added Grey Ham, Amber Pearl and White Pearl starter patterns. No comparison appears without a reliable match. Use F9 → Updates or extract the entire ZIP and run Hunger-LootLens.exe."
