@@ -39,6 +39,6 @@ jobs:
         run: |
           gh release create "v$VERSION" "$PACKAGE" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Hunger-LootLens $VERSION" --notes "Windows x64 · Deutsch / English
 
-          **Deutsch** – F9 → Bewertung. Berufe, offene Ziele, Schlüssel und Munition beim Vergleich berücksichtigen. ZIP vollständig entpacken und Hunger-LootLens.exe starten.
+          **Deutsch** – F9 → Anzeige. Einstellbare Wertgrenze und Deckkraft, optional weniger Hintergrundscans. Enthält Wunschliste, Stash-Sichtungen und Loot-Bewertung. ZIP vollständig entpacken und Hunger-LootLens.exe starten.
 
-          **English** – F9 → Loot rating. Account for professions, outstanding goals, keys and ammunition in comparisons. Extract the entire ZIP and run Hunger-LootLens.exe."
+          **English** – F9 → Display. Adjust the threshold, opacity and background scan frequency. Includes wishlist, stash observations and loot ratings. Extract the entire ZIP and run Hunger-LootLens.exe."
