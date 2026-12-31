@@ -39,6 +39,6 @@ jobs:
         run: |
           gh release create "v$VERSION" "$PACKAGE" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Hunger-LootLens $VERSION" --notes "Windows x64 · Deutsch / English
 
-          **Deutsch** – F9 → Wunschliste. Ziel und bestätigten Bestand speichern. Optionaler Ton für gesuchte Items. ZIP vollständig entpacken und Hunger-LootLens.exe starten.
+          **Deutsch** – F9 → Wunschliste → Stash scannen. Sichtungen vor der Übernahme prüfen. ZIP vollständig entpacken und Hunger-LootLens.exe starten.
 
-          **English** – F9 → Wishlist. Save a target and confirmed stock. Optional sound for wanted items. Extract the entire ZIP and run Hunger-LootLens.exe."
+          **English** – F9 → Wishlist → Scan stash. Verify observed quantities before confirming. Extract the entire ZIP and run Hunger-LootLens.exe."
